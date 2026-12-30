@@ -15,10 +15,10 @@ jobs:
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
-            os: self-hosted
+            os: ubuntu-latest
             name: linux-x86_64
           - target: x86_64-unknown-linux-musl
-            os: self-hosted
+            os: ubuntu-latest
             name: esxi-x86_64
           - target: x86_64-pc-windows-msvc
             os: windows-latest
@@ -30,7 +30,7 @@ jobs:
             os: macos-latest
             name: macos-aarch64
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
 
     steps:
       - name: Checkout
@@ -71,7 +71,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
